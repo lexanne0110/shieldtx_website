@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copy Bot Protection on Hyperliquid · ShieldTX</title>
+  <meta name="description" content="Learn when copy bots can affect your fills on Hyperliquid, what wallet rotation protects, and how to manage a fresh account for each position." />
+  <link rel="canonical" href="https://www.shieldtx.xyz/blog/copy-bot-protection-on-hyperliquid" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+  <link rel="apple-touch-icon" href="/assets/favicon-192.png?v=3" />
+
+  <meta property="og:title" content="Copy Bot Protection on Hyperliquid · ShieldTX" />
+  <meta property="og:description" content="Learn when copy bots can affect your fills on Hyperliquid, what wallet rotation protects, and how to manage a fresh account for each position." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://shieldtx.xyz/blog/copy-bot-protection-on-hyperliquid" />
+  <meta property="og:image" content="https://shieldtx.xyz/assets/og-image-v2.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Copy Bot Protection on Hyperliquid · ShieldTX" />
+  <meta name="twitter:description" content="Learn when copy bots can affect your fills on Hyperliquid, what wallet rotation protects, and how to manage a fresh account for each position." />
+
+  <meta name="theme-color" content="#040405" />
+  <link rel="preload" href="/assets/v2/fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="/css/theme.css?v=1" />
+  <link rel="stylesheet" href="/css/site.css?v=18" />
+  <link rel="stylesheet" href="/blog/styles.css?v=4" />
+
+  <!-- @partial head-global -->
+  <!-- PostHog analytics -->
+  <script>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ji Yi init fn mn Hr pn bn cn capture calculateEventProperties Sn register register_once register_for_session unregister unregister_for_session In getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Mn identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty Cn xn createPersonProfile setInternalOrTestUser Tn hn Pn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing debug Ur wt getPageViewId captureTraceFeedback captureTraceMetric an".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('phc_vj7vAdMiHrkqstyP22Au7yf634eSv9WSgF63WXXPTcPD', {
+          api_host: 'https://us.i.posthog.com',
+          defaults: '2026-05-30',
+          person_profiles: 'identified_only',
+      })
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-09KX5RM6XD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  
+    gtag('config', 'G-09KX5RM6XD');
+  </script>
+  <!-- /@partial head-global -->
+</head>
+<body class="page-blog blog-body">
+  <!-- @partial nav -->
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page-rails" aria-hidden="true"></div>
+  <header class="site-header"><div class="nav-frame frame">
+  <span class="rail-cross top-left" aria-hidden="true"></span><span class="rail-cross top-right" aria-hidden="true"></span><span class="rail-cross bottom-left" aria-hidden="true"></span><span class="rail-cross bottom-right" aria-hidden="true"></span>
+  <a class="brand" href="/" aria-label="ShieldTX home"><img src="/assets/v2/shieldtx-logo.svg" alt="ShieldTX" width="136" height="34"></a>
+  <nav id="navigation" aria-label="Main navigation"><a href="/#problem">About</a><a href="/#how-it-works">How it works</a><a href="/#wallet-scan">Wallet scan</a><a href="/blog">Blog</a></nav>
+  <a class="button light small nav-cta" href="/request-access" data-dialog="account-dialog" aria-haspopup="dialog">Start trading</a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+  </div></header>
+  <!-- /@partial nav -->
+
+  <main id="main">
+    <article class="section frame blog-post">
+      <div class="blog-post-wrap">
+        <a href="/blog" class="blog-post-back">← Back to all posts</a>
+        <div class="eyebrow">TRADING PRIVACY</div>
+        <h1>Copy Bot Protection on Hyperliquid: What Can You Actually Protect?</h1>
+        <p class="blog-post-meta">
+          <span>25 November 2026</span>
+          <span>3 min read</span>
+        </p>
+
+        <figure class="blog-post-hero">
+          <img src="/blog/copy-bot-protection-on-hyperliquid/hero-dark.webp" alt="Can Bots Follow Your Wallet?" width="2048" height="1152" />
+        </figure>
+
+        <p class="intro">Your trading history and PnL are both live on Hyperliquid for everyone to read. This transparency alone is not a bad thing. It adds accountability and credibility to the platform. However, every trader's trading history is a live feed for copy-bots to gain insights on how you trade while doing very little actual work. Using public data, copy-bots can build an accurate profile of your risk tolerance, trading behaviour, strategies, and predict your next move.</p>
+
+        <section>
+        <h2 id="why-protect-your-trades-from-copy-bots">Why protect your trades from copy bots?<a href="#why-protect-your-trades-from-copy-bots" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p><strong>Copy bots bleed your edge.</strong> Every entry and exit you make can be mirrored by copy-bots, and they can skim up to 100bps off every trade. The research that goes into a strategy is shared with anyone watching, while the copier benefits without doing any of that work themselves.</p>
+        <p><strong>Public leaks.</strong> Headlines damage your reputation, and some trades attract unwanted attention. A single losing position can be picked up and reported creating an online frenzy in an already emotionally challenging situation. Large trades draw commentary and can be interpreted incorrectly while attracting counterparties who attempt to profit from it.</p>
+        <p><strong>Competitors.</strong> Your strategies are exposed, and competitors can predict your next move. A public record of your sizing, timing and markets shows how you operate. Rivals can position ahead of your expected trades, or copy the parts of your approach that work.</p>
+        </section>
+
+        <section>
+        <h2 id="what-can-copying-cost-the-original-trader">What can copying cost the original trader?<a href="#what-can-copying-cost-the-original-trader" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>Suppose a desk needs to buy 100 ETH with one large order or a TWAP. The order fills across several blocks as it walks the book. A bot watching the desk's address buys the same market as the first fills appear. The remaining size then fills at higher prices, or the bot takes the liquidity the desk was about to hit. The fills already made are final. What is at risk is the 80 ETH still to execute.</p>
+        <p>The cost depends on how deep the book is. A small follower in a deep market may have no measurable effect. However, popular accounts have tens of thousands of copy-bots automatically mirroring their trades in just a few seconds. Having everything public creates an information advantage for those who analyse your moves over time, as they have a very accurate picture of what you're likely to do next.</p>
+        <p>The cost lands on the leader too. In a 30-day analysis of Hyperliquid perp data, ShieldTX found that copied bursts drifted a median of 63bps more against the trader than comparable uncopied bursts. On a $1M position, that is roughly $6,300 lost before the trade has a chance to work. The sample covered seven wallets drawn from the top 100 on the 30-day PnL leaderboard, and the effect was more prevalent on altcoins. For the full breakdown, read <a href="https://www.shieldtx.xyz/blog/the-copy-bot-tax-hiding-in-your-hyperliquid-trades">The Copy-Bot Tax Hiding In Your Hyperliquid Trades</a>.</p>
+        </section>
+
+        <section>
+        <h2 id="which-protections-limit-what-copiers-can-see">Which protections limit what copiers can see?<a href="#which-protections-limit-what-copiers-can-see" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>A limit price caps the worst fill you accept, but a large order may then fill only partly and leave the remainder exposed. It does nothing to change who can see the fills. To limit what a follower can learn over time, the account each position runs from matters more.</p>
+        <ul>
+          <li><strong>Separate accounts by strategy.</strong> A desk can use one account for hedges and another for directional trades. A follower watching only the hedge account sees less of the overall book, but can still follow every hedge placed there.</li>
+          <li><strong>Use a fresh wallet for each position.</strong> A follower subscribed to the previous wallet won't see the next position in that feed.</li>
+        </ul>
+        </section>
+
+        <section>
+        <h2 id="why-is-manual-wallet-rotation-difficult-to-sustain">Why is manual wallet rotation difficult to sustain?<a href="#why-is-manual-wallet-rotation-difficult-to-sustain" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>Creating a new wallet is functionally simple, however if the desk funds it directly from the same known treasury, the transfer tells a follower where to look. Sending proceeds from several wallets back to one address can give an observer another clue after the positions close.</p>
+        <p>Now imagine three positions open at once. The desk has to secure three sets of keys, record how each account was funded, know which wallet holds the ETH hedge when it's time to close, and reconcile each withdrawal. A fresh wallet separates account histories; maintaining that separation means managing the whole life of each position.</p>
+        </section>
+
+        <section>
+        <h2 id="what-does-shieldtx-automate">What does ShieldTX automate?<a href="#what-does-shieldtx-automate" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p><a href="https://www.shieldtx.xyz/">ShieldTX</a> automates wallet rotation. A trader funds one shielded balance and can manage several positions from it. Each new position opens from a fresh Hyperliquid account.</p>
+        <p>When a position closes, its proceeds return to the shielded balance, where the trader can use them again or withdraw. That removes the work of arranging a funding and withdrawal path for each position.</p>
+        <p>To assess your own exposure, start with the address a follower would know. The <a href="https://scanner.shieldtx.xyz/">ShieldTX wallet scanner</a> lets you review public trading activity and possible copying patterns.</p>
+        </section>
+
+        <section>
+        <h2 id="how-to-access-shieldtx">How to access ShieldTX<a href="#how-to-access-shieldtx" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>Professional traders and funds can request access to shielded Hyperliquid trades. Trading apps can also discuss offering the same privacy option through an API integration.</p>
+        <p><a class="cta" href="https://www.shieldtx.xyz/request-access">Request access to ShieldTX</a></p>
+        </section>
+
+        <section>
+        <div class="faq" id="faq">
+          <h2>Frequently asked questions<a href="#faq" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+          <div class="faq-item">
+            <h3>Does a copy bot need access to my wallet?</h3>
+            <p>Reading public fills requires no signature from you. A bot that mirrors a trade places its own order using a separate account.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Will switching wallets stop a copy bot?</h3>
+            <p>A bot watching the old address will not see fills from the new one in that feed. But a direct transfer from the old wallet can point observers to the new address.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does a similar trade prove a bot copied me?</h3>
+            <p>Two traders can react to the same price move. Repeated entries and exits in the same direction shortly after yours are more informative than a single match, but they still do not confirm intent.</p>
+          </div>
+        </div>
+        </section>
+      </div>
+    </article>
+    <!-- @partial footer -->
+    <div class="section-divider frame" aria-hidden="true"><span class="rail-cross top-left"></span><span class="rail-cross top-right"></span><span class="rail-cross bottom-left"></span><span class="rail-cross bottom-right"></span></div>
+    <footer class="frame" id="footer" aria-label="Site footer"><div class="footer-main"><div class="footer-brand"><a href="/" aria-label="ShieldTX home"><img src="/assets/v2/shieldtx-logo.svg" alt="ShieldTX" width="136" height="34"></a><p>Enterprise-grade shielding for Hyperliquid.</p><a class="social" href="https://x.com/ShieldTXxyz" target="_blank" rel="noopener" aria-label="ShieldTX on X">𝕏</a></div><nav aria-label="Product"><h3>Product</h3><a href="/#shieldtx">Features</a><a href="/#how-it-works">How it works</a><a href="https://beta.shieldtx.xyz/" target="_blank" rel="noopener">Open app</a></nav><nav aria-label="Resources"><h3>Resources</h3><a href="/#faq">FAQ</a><a href="/#wallet-scan">Wallet scan</a><a href="/trust-model">Trust model</a><a href="/brand-document/">Brand book</a></nav><nav aria-label="Company"><h3>Company</h3><a href="/blog">Blog</a><a href="/request-access">Request access</a><a href="/api-access">API access</a><a href="/contact-us/">Contact</a></nav><nav aria-label="Legal"><h3>Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div><div class="footer-bottom"><span>© 2026 ShieldTX. All rights reserved.</span><a href="https://availproject.org/" target="_blank" rel="noopener" class="footer-avail"><span>Powered by</span><img src="/assets/v2/avail-logo-v2.svg" alt="AVAIL" width="84" height="28"></a></div><p class="risk-disclosure">Shielding protects wallet association, not market or liquidation risk.</p></footer>
+    <!-- /@partial footer -->
+  </main>
+  <!-- @partial site-end -->
+  <button class="scroll-top" type="button" aria-label="Scroll to top" hidden><span aria-hidden="true">↑</span><span class="scroll-top-label">Scroll to top</span></button>
+  <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title"><div class="dialog-top"><span class="micro">START TRADING</span><button class="scan-close" type="button" aria-label="Close">×</button></div><h2 id="account-title">Do you have an invite code<br><span>or ShieldTX Account?</span></h2><div class="account-choices"><a class="button bevel" href="https://beta.shieldtx.xyz/" target="_blank" rel="noopener" data-dialog-close data-account-choice="yes">Yes, open the app <svg class="cta-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6-6 6m7-12 6 6-6 6"/></svg></a><a class="button light" href="/request-access" data-account-choice="no">No, request access</a></div></dialog>
+  <script src="/js/site.js?v=6" defer></script>
+  <!-- /@partial site-end -->
+
+  <script>
+    (function () {
+      // Copy-link anchor behavior
+      document.querySelectorAll('.anchor-link').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const url = window.location.origin + window.location.pathname + link.getAttribute('href');
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(url).then(function () {
+            link.classList.add('copied');
+            setTimeout(function () { link.classList.remove('copied'); }, 2000);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
