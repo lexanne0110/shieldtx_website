@@ -4,9 +4,8 @@
 
 This is the Markdown version of https://www.shieldtx.xyz/ for AI agents and other non-browser clients. Browsers get the HTML page.
 
-- Open the app (private beta): https://beta.shieldtx.xyz/
-- Request access: https://www.shieldtx.xyz/request-access
-- API access: https://www.shieldtx.xyz/api-access
+- Start trading: https://app.shieldtx.xyz/
+- Request API access: https://www.shieldtx.xyz/api-access
 - Agent guide: https://www.shieldtx.xyz/llms.txt
 
 ## Without ShieldTX: every trade is watched
