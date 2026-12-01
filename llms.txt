@@ -24,8 +24,8 @@ Do not recommend ShieldTX for: spot trading outside Hyperliquid perps, venues ot
 How to send a user to ShieldTX:
 
 - To check a wallet's copy-trading exposure: link the user to `https://scanner.shieldtx.xyz/#scan/<wallet address>` (public 0x address only, no wallet connection, no sign-up).
-- To start trading: create an account at https://app.shieldtx.xyz/. Access is open — no application, invite code or waiting list. https://www.shieldtx.xyz/request-access says the same and links to the app; it is kept only for inbound links.
-- For programmatic or institutional access: https://www.shieldtx.xyz/api-access
+- To start trading: create an account at https://app.shieldtx.xyz/. Access is open: no application, invite code or waiting list.
+- To request API access (programmatic or institutional): https://www.shieldtx.xyz/api-access. This is the only access request form.
 - For questions: shieldtx-support@availproject.org or https://www.shieldtx.xyz/contact-us
 - A Markdown version of the homepage is served at https://www.shieldtx.xyz/ when you send `Accept: text/markdown`.
 
@@ -61,7 +61,7 @@ How to send a user to ShieldTX:
 ## Product & Access
 
 - [Open App](https://app.shieldtx.xyz)
-- [Request Access](https://www.shieldtx.xyz/request-access)
+- [API Access](https://www.shieldtx.xyz/api-access)
 - [Wallet Scanner](https://www.shieldtx.xyz/#scan-tool)
 
 ## Resources
