@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copy Trading Protection on Hyperliquid · ShieldTX</title>
+  <meta name="description" content="Learn how shielded Hyperliquid trades protect the link between your funding wallet and your positions, and what a follower can still see." />
+  <link rel="canonical" href="https://www.shieldtx.xyz/blog/copy-trading-protection-on-hyperliquid" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+  <link rel="apple-touch-icon" href="/assets/favicon-192.png?v=3" />
+
+  <meta property="og:title" content="Copy Trading Protection on Hyperliquid · ShieldTX" />
+  <meta property="og:description" content="Learn how shielded Hyperliquid trades protect the link between your funding wallet and your positions, and what a follower can still see." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://shieldtx.xyz/blog/copy-trading-protection-on-hyperliquid" />
+  <meta property="og:image" content="https://shieldtx.xyz/assets/og-image-v2.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Copy Trading Protection on Hyperliquid · ShieldTX" />
+  <meta name="twitter:description" content="Learn how shielded Hyperliquid trades protect the link between your funding wallet and your positions, and what a follower can still see." />
+
+  <meta name="theme-color" content="#040405" />
+  <link rel="preload" href="/assets/v2/fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="/css/theme.css?v=1" />
+  <link rel="stylesheet" href="/css/site.css?v=18" />
+  <link rel="stylesheet" href="/blog/styles.css?v=4" />
+
+  <!-- @partial head-global -->
+  <!-- PostHog analytics -->
+  <script>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ji Yi init fn mn Hr pn bn cn capture calculateEventProperties Sn register register_once register_for_session unregister unregister_for_session In getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Mn identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty Cn xn createPersonProfile setInternalOrTestUser Tn hn Pn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing debug Ur wt getPageViewId captureTraceFeedback captureTraceMetric an".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('phc_vj7vAdMiHrkqstyP22Au7yf634eSv9WSgF63WXXPTcPD', {
+          api_host: 'https://us.i.posthog.com',
+          defaults: '2026-05-30',
+          person_profiles: 'identified_only',
+      })
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-09KX5RM6XD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  
+    gtag('config', 'G-09KX5RM6XD');
+  </script>
+  <!-- /@partial head-global -->
+</head>
+<body class="page-blog blog-body">
+  <!-- @partial nav -->
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page-rails" aria-hidden="true"></div>
+  <header class="site-header"><div class="nav-frame frame">
+  <span class="rail-cross top-left" aria-hidden="true"></span><span class="rail-cross top-right" aria-hidden="true"></span><span class="rail-cross bottom-left" aria-hidden="true"></span><span class="rail-cross bottom-right" aria-hidden="true"></span>
+  <a class="brand" href="/" aria-label="ShieldTX home"><img src="/assets/v2/shieldtx-logo.svg" alt="ShieldTX" width="136" height="34"></a>
+  <nav id="navigation" aria-label="Main navigation"><a href="/#problem">About</a><a href="/#how-it-works">How it works</a><a href="/#wallet-scan">Wallet scan</a><a href="/blog">Blog</a></nav>
+  <a class="button light small nav-cta" href="/request-access" data-dialog="account-dialog" aria-haspopup="dialog">Start trading</a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+  </div></header>
+  <!-- /@partial nav -->
+
+  <main id="main">
+    <article class="section frame blog-post">
+      <div class="blog-post-wrap">
+        <a href="/blog" class="blog-post-back">← Back to all posts</a>
+        <div class="eyebrow">TRADING PRIVACY</div>
+        <h1>Copy Trading Protection: How to Limit Unwanted Copying on Hyperliquid</h1>
+        <p class="blog-post-meta">
+          <span>30 November 2026</span>
+          <span>3 min read</span>
+        </p>
+
+        <figure class="blog-post-hero">
+          <img src="/blog/copy-trading-protection-on-hyperliquid/hero-dark.webp" alt="One Trade. How Much Does It Reveal?" width="2048" height="1152" />
+        </figure>
+
+        <p class="intro">If you trade from the same Hyperliquid account over and over, anyone can study how you trade. They can see whether you tend to add to a position after your first order fills, how much you hold back for later and how you close out. They don't need to know anything else about you to use that history.</p>
+
+        <p>For most traders, the key difference is between a trade that is visible and a pattern that is easy to spot. Each fill stays public. What you can limit is how easily someone can link your next trade to the same account and build an accurate model of how you trade.</p>
+
+        <section>
+        <h2 id="what-does-a-follower-learn-over-time">What does a follower learn over time?<a href="#what-does-a-follower-learn-over-time" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>Say you usually add to a position in three steps after the price moves. If a follower sees your first order on an account they already track, they can check your past trades: did you usually place the next order within seconds, or did you wait for the price to move again? That gives them a guess about what you might do next. It doesn't tell them your full size, how much you still plan to trade, or whether a second order is coming.</p>
+        <p>This matters while you still have trades to make. If a follower buys at the prices you were planning to buy at, you may get a worse price. If your first trade was the whole plan, there is nothing left for them to get ahead of. Our <a href="https://www.shieldtx.xyz/blog/copy-bot-protection-on-hyperliquid">copy bot protection guide</a> looks at this cost in more detail. The question here is how much history you want a follower to have when they look at that first trade.</p>
+        </section>
+
+        <section>
+        <h2 id="which-parts-of-your-trading-history-can-you-separate">Which parts of your trading history can you separate?<a href="#which-parts-of-your-trading-history-can-you-separate" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <ul>
+          <li><strong>Public disclosures.</strong> Before sharing a trade recap, check whether it identifies your active trading address. A recap of a closed trade can give readers an address to monitor long after the post goes out.</li>
+          <li><strong>Strategies.</strong> Use one account for one type of trade and another for a different type. Someone watching the first account sees less of your overall activity, but can still build a history of that type of trade.</li>
+          <li><strong>Individual positions.</strong> Wallet rotation takes this one step further: open each new position from a fresh trading address. The next trade won't appear in the previous account's history. How you fund the new account decides what other clues a follower can find.</li>
+        </ul>
+        </section>
+
+        <section>
+        <h2 id="where-does-manual-wallet-rotation-break-down">Where does manual wallet rotation break down?<a href="#where-does-manual-wallet-rotation-break-down" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>Say you open your next trade from a fresh wallet, but you send the money to it from your main wallet. Anyone following your main wallet now has a new address to watch. Sending profits from several trading wallets back to the same main wallet can also link those trades after they close.</p>
+        <p>Rotation also makes things harder to manage. With three trades open, you have to track the money and the keys for three accounts, and keep an overall view of your total exposure. When you close a trade, you need to know both how much to sell across all your accounts and which account holds the position you want to close.</p>
+        </section>
+
+        <section>
+        <h2 id="how-does-shieldtx-manage-wallet-rotation">How does ShieldTX manage wallet rotation?<a href="#how-does-shieldtx-manage-wallet-rotation" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>With <a href="https://www.shieldtx.xyz/">ShieldTX</a>, you put your money into one shielded balance. Each new position opens from a fresh Hyperliquid account, with no direct transfer from your main wallet to that account. When the position closes, the money returns to the shielded balance to be reused or withdrawn.</p>
+        <p>For a trader, each position stays separate. A follower who finds the new account during your first trade can still watch later trades on that account. What they lose is the ability to find your next position just by following your last account or a direct transfer from your main wallet. Unusual size and timing can still suggest that the accounts belong to the same person.</p>
+        <p>To see what a follower can already observe, enter a known trading address in the <a href="https://scanner.shieldtx.xyz/">ShieldTX wallet scanner</a>. Look for repeated entries and exits across trades. A single similar trade could simply be another trader reacting to the same price move.</p>
+        </section>
+
+        <section>
+        <h2 id="how-to-access-shieldtx">How to access ShieldTX<a href="#how-to-access-shieldtx" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>Traders and funds can request access to shielded Hyperliquid trades. Trading apps can also discuss adding the same privacy option to their existing workflow.</p>
+        <p><a class="cta" href="https://www.shieldtx.xyz/request-access">Request access to ShieldTX</a></p>
+        </section>
+
+        <section>
+        <div class="faq" id="faq">
+          <h2>Frequently asked questions<a href="#faq" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+          <div class="faq-item">
+            <h3>Can I stop someone from copying a public Hyperliquid position?</h3>
+            <p>Anyone who finds the position can observe it and place their own order. Shielding limits the public funding clues they can use to find your positions or attribute them to you.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does shielding a new position hide my earlier trades?</h3>
+            <p>Earlier fills remain visible on the accounts that made them. Shielding changes the funding relationship for the new position.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can a follower reconstruct my entire strategy from one wallet?</h3>
+            <p>A wallet can reveal a sequence of trades. It does not establish your trading rules, your holdings elsewhere or the reason you entered a position.</p>
+          </div>
+        </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- @partial footer -->
+    <div class="section-divider frame" aria-hidden="true"><span class="rail-cross top-left"></span><span class="rail-cross top-right"></span><span class="rail-cross bottom-left"></span><span class="rail-cross bottom-right"></span></div>
+    <footer class="frame" id="footer" aria-label="Site footer"><div class="footer-main"><div class="footer-brand"><a href="/" aria-label="ShieldTX home"><img src="/assets/v2/shieldtx-logo.svg" alt="ShieldTX" width="136" height="34"></a><p>Enterprise-grade shielding for Hyperliquid.</p><a class="social" href="https://x.com/ShieldTXxyz" target="_blank" rel="noopener" aria-label="ShieldTX on X">𝕏</a></div><nav aria-label="Product"><h3>Product</h3><a href="/#shieldtx">Features</a><a href="/#how-it-works">How it works</a><a href="https://beta.shieldtx.xyz/" target="_blank" rel="noopener">Open app</a></nav><nav aria-label="Resources"><h3>Resources</h3><a href="/#faq">FAQ</a><a href="/#wallet-scan">Wallet scan</a><a href="/trust-model">Trust model</a><a href="/brand-document/">Brand book</a></nav><nav aria-label="Company"><h3>Company</h3><a href="/blog">Blog</a><a href="/request-access">Request access</a><a href="/api-access">API access</a><a href="/contact-us/">Contact</a></nav><nav aria-label="Legal"><h3>Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div><div class="footer-bottom"><span>© 2026 ShieldTX. All rights reserved.</span><a href="https://availproject.org/" target="_blank" rel="noopener" class="footer-avail"><span>Powered by</span><img src="/assets/v2/avail-logo-v2.svg" alt="AVAIL" width="84" height="28"></a></div><p class="risk-disclosure">Shielding protects wallet association, not market or liquidation risk.</p></footer>
+    <!-- /@partial footer -->
+  </main>
+  <!-- @partial site-end -->
+  <button class="scroll-top" type="button" aria-label="Scroll to top" hidden><span aria-hidden="true">↑</span><span class="scroll-top-label">Scroll to top</span></button>
+  <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title"><div class="dialog-top"><span class="micro">START TRADING</span><button class="scan-close" type="button" aria-label="Close">×</button></div><h2 id="account-title">Do you have an invite code<br><span>or ShieldTX Account?</span></h2><div class="account-choices"><a class="button bevel" href="https://beta.shieldtx.xyz/" target="_blank" rel="noopener" data-dialog-close data-account-choice="yes">Yes, open the app <svg class="cta-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6-6 6m7-12 6 6-6 6"/></svg></a><a class="button light" href="/request-access" data-account-choice="no">No, request access</a></div></dialog>
+  <script src="/js/site.js?v=6" defer></script>
+  <!-- /@partial site-end -->
+
+  <script>
+    (function () {
+      // Copy-link anchor behavior
+      document.querySelectorAll('.anchor-link').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const url = window.location.origin + window.location.pathname + link.getAttribute('href');
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(url).then(function () {
+            link.classList.add('copied');
+            setTimeout(function () { link.classList.remove('copied'); }, 2000);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
