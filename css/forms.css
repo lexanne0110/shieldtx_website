@@ -97,3 +97,21 @@
      ~225px sliver on phones; keep it a deliberate panel. */
   .waitlist-step[data-step="result"] { min-height: 380px; }
 }
+
+/* ---------- Open-access card (/request-access) ----------
+   The page now exists for inbound links that still say "request access": it
+   explains that access is open and sends the visitor to the app. No form, so
+   none of the waitlist rules above apply. */
+.access-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 36px; }
+.access-card h2 { font-size: 30px; line-height: 1.15; letter-spacing: -.03em; margin: 0; }
+.access-card > p { font-size: 15px; line-height: 1.6; color: var(--text-3); margin: 0; }
+.access-steps { list-style: none; align-self: stretch; margin: 4px 0 0; padding: 0; border-top: 1px solid #fff1; }
+.access-steps li { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid #fff1; font-size: 15px; color: var(--text-2); }
+.access-steps li span { font: 11px var(--mono); color: var(--text-4); }
+.access-card .button { margin-top: 8px; }
+.access-note a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
+.access-note a:hover { color: var(--text-1); }
+@media (max-width: 700px) {
+  .access-card { padding: 24px 20px; }
+  .access-card h2 { font-size: 24px; }
+}

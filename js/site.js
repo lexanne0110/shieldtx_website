@@ -65,34 +65,8 @@
     document.querySelectorAll('main > section[id]').forEach(section => observer.observe(section));
   }
 
-  // Dialogs. Openers: [data-dialog="<id>"]. The wallet scan is an inline homepage
-  // section now (js/wallet-scan.js), not a dialog.
-  // Close: [data-dialog-close] / .scan-close, Escape (native), or a backdrop click.
-  function openDialog(dialog) {
-    closeMenu();
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-    document.body.style.overflow = 'hidden';
-  }
-  document.querySelectorAll('dialog').forEach(dialog => {
-    dialog.querySelectorAll('[data-dialog-close],.scan-close').forEach(btn => btn.addEventListener('click', () => dialog.close()));
-    dialog.addEventListener('click', event => {
-      // Only the backdrop itself: keyboard-submitted forms fire clicks at (0,0).
-      if (event.target !== dialog) return;
-      const r = dialog.getBoundingClientRect();
-      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-      document.body.style.overflow = '';
-      dialog.dispatchEvent(new CustomEvent('dialog:closed'));
-    });
-  });
-  document.querySelectorAll('[data-dialog]').forEach(opener => opener.addEventListener('click', event => {
-    const dialog = document.getElementById(opener.dataset.dialog);
-    if (!dialog) return;
-    event.preventDefault();
-    openDialog(dialog);
-  }));
+  // Dialogs were the account-choice prompt; it is gone (Start trading links
+  // straight to the app), so no [data-dialog] openers or dialog elements remain.
 })();
 
 // Reveal section contents without transforming sticky scroll-story containers.
@@ -190,8 +164,7 @@ document.querySelectorAll('.faq-grid details').forEach(details => {
 // never anything the visitor typed.
 //
 // Events:
-//   cta_clicked     { cta, location, href, opens_dialog? }
-//   account_choice  { choice: yes-open-app | no-request-access, location }
+//   cta_clicked     { cta, location, href }
 (() => {
   const capture = (event, props) => {
     try {
@@ -210,12 +183,11 @@ document.querySelectorAll('.faq-grid details').forEach(details => {
     // subscribing, so both are chartable as CTAs, issue pattern first.
     [/^\/newsletter\/issue-\d+(?:[/?#]|$)/, 'newsletter-issue'],
     [/^\/newsletter(?:[/?#]|$)/, 'newsletter'],
-    [/^https:\/\/beta\.shieldtx\.xyz/, 'open-app'],
+    [/^https:\/\/(?:app|beta)\.shieldtx\.xyz/, 'open-app'],
     [/^https:\/\/scanner\.shieldtx\.xyz/, 'scanner'],
   ];
 
   function locationOf(el) {
-    if (el.closest('dialog')) return 'dialog';
     if (el.closest('header, .nav')) return 'nav';
     if (el.closest('#wallet-scan')) return 'scan';
     if (el.closest('.hero-copy, .hero')) return 'hero';
@@ -233,19 +205,9 @@ document.querySelectorAll('.faq-grid details').forEach(details => {
     const el = event.target instanceof Element ? event.target.closest('a[href], button') : null;
     if (!el) return;
 
-    if (el.dataset.accountChoice) {
-      capture('account_choice', {
-        choice: el.dataset.accountChoice === 'yes' ? 'yes-open-app' : 'no-request-access',
-        location: locationOf(el),
-      });
-      return;
-    }
-
     const href = el.getAttribute('href') || '';
     const match = CTAS.find(([re]) => re.test(href));
     if (!match) return;
-    const props = { cta: match[1], location: locationOf(el), href };
-    if (el.dataset.dialog) props.opens_dialog = el.dataset.dialog;
-    capture('cta_clicked', props);
+    capture('cta_clicked', { cta: match[1], location: locationOf(el), href });
   }, true);
 })();

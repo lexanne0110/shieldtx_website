@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Request access · ShieldTX</title>
-  <meta name="description" content="Join the ShieldTX private beta. Limited invites for Hyperliquid perp traders who want shielded execution and zero copy-bot exposure." />
+  <title>Access is open · ShieldTX</title>
+  <meta name="description" content="ShieldTX access is open — no application, no invite code and no waiting list. Create your account in the app and start shielding your Hyperliquid trades." />
   <link rel="canonical" href="https://www.shieldtx.xyz/request-access" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=3" />
 
-  <meta property="og:title" content="Request access · ShieldTX" />
-  <meta property="og:description" content="Join the ShieldTX private beta. 500 invites for the first cohort." />
+  <meta property="og:title" content="Access is open · ShieldTX" />
+  <meta property="og:description" content="No application, no invite code, no waiting list. Create your account in the app and start trading." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shieldtx.xyz/request-access" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -55,7 +55,7 @@
   <span class="rail-cross top-left" aria-hidden="true"></span><span class="rail-cross top-right" aria-hidden="true"></span><span class="rail-cross bottom-left" aria-hidden="true"></span><span class="rail-cross bottom-right" aria-hidden="true"></span>
   <a class="brand" href="/" aria-label="ShieldTX home"><img src="/assets/v2/shieldtx-logo.svg" alt="ShieldTX" width="136" height="34"></a>
   <nav id="navigation" aria-label="Main navigation"><a href="/#problem">About</a><a href="/#how-it-works">How it works</a><a href="/#wallet-scan">Wallet scan</a><a href="/blog">Blog</a></nav>
-  <a class="button light small nav-cta" href="/request-access" data-dialog="account-dialog" aria-haspopup="dialog">Start trading</a>
+  <a class="button light small nav-cta" href="https://app.shieldtx.xyz/" target="_blank" rel="noopener">Start trading</a>
   <button class="menu-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
   </div></header>
   <!-- /@partial nav -->
@@ -64,171 +64,34 @@
     <section class="section frame form-section" aria-labelledby="page-title">
       <div class="form-layout">
         <header class="page-intro">
-          <span class="section-eyebrow">PRIVATE BETA</span>
-          <h1 id="page-title"><span>Request</span><span class="silver-text">access.</span></h1>
-          <p>500 invites for the first cohort. Two quick steps — we prioritise traders with the most to lose from copy-trading.</p>
+          <span class="section-eyebrow">NO APPLICATION NEEDED</span>
+          <h1 id="page-title"><span>Access is</span><span class="silver-text">open.</span></h1>
+          <p>Requesting access is no longer needed. There is no application, no invite code and no waiting list — you can create your account in the app and start trading today.</p>
         </header>
 
-        <div class="waitlist-mount waitlist-page window">
-          <div class="waitlist-progress" aria-hidden="true">
-            <div class="waitlist-progress-fill" data-waitlist-progress></div>
-          </div>
-
-          <form class="waitlist-form" id="waitlist-form" data-state="idle" novalidate>
-            <div class="waitlist-honeypot" aria-hidden="true">
-              <label>Company URL<input type="text" name="company_url" tabindex="-1" autocomplete="off" /></label>
-            </div>
-
-            <section class="waitlist-step is-active" data-step="1">
-              <span class="micro waitlist-step-label">Step 1 of 2</span>
-              <h2 class="waitlist-title">Your details.</h2>
-              <p class="waitlist-sub">We'll send your invite to this address.</p>
-              <label class="waitlist-field">
-                <span class="waitlist-label">First name</span>
-                <input class="waitlist-input" type="text" name="first_name" required autocomplete="given-name" maxlength="60" />
-              </label>
-              <label class="waitlist-field">
-                <span class="waitlist-label">Last name</span>
-                <input class="waitlist-input" type="text" name="last_name" required autocomplete="family-name" maxlength="60" />
-              </label>
-              <label class="waitlist-field">
-                <span class="waitlist-label">Email</span>
-                <input class="waitlist-input" type="email" name="email" placeholder="you@domain.com" required spellcheck="false" autocomplete="email" />
-              </label>
-            </section>
-
-            <section class="waitlist-step" data-step="2">
-              <span class="micro waitlist-step-label">Step 2 of 2</span>
-              <h2 class="waitlist-title">Your trading profile.</h2>
-
-              <div class="waitlist-question">
-                <p class="waitlist-question-title">What do you primarily trade?</p>
-                <div class="waitlist-dropdown" data-dropdown>
-                  <select class="waitlist-dropdown-native" name="trade-type" required aria-hidden="true" tabindex="-1">
-                    <option value="" disabled selected hidden>Choose one…</option>
-                    <option value="perps-only">Perps only</option>
-                    <option value="mostly-perps">Mostly perps, some spot</option>
-                    <option value="mix">Mix of perps and spot</option>
-                    <option value="mostly-spot">Mostly spot</option>
-                  </select>
-                  <button type="button" class="waitlist-dropdown-trigger" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false">
-                    <span class="waitlist-dropdown-label is-placeholder">Choose one…</span>
-                    <span class="waitlist-dropdown-caret" aria-hidden="true"></span>
-                  </button>
-                  <div class="waitlist-dropdown-panel" data-dropdown-panel hidden role="listbox"></div>
-                </div>
-              </div>
-
-              <div class="waitlist-question">
-                <p class="waitlist-question-title">Which platforms do you actively trade on? <span class="waitlist-question-hint">Select all that apply</span></p>
-                <div class="waitlist-dropdown" data-dropdown>
-                  <select class="waitlist-dropdown-native" name="platforms" multiple required aria-hidden="true" tabindex="-1">
-                    <option value="hyperliquid">Hyperliquid</option>
-                    <option value="dydx">dYdX</option>
-                    <option value="gmx">GMX / GNS</option>
-                    <option value="cex">Binance / Bybit (CEX)</option>
-                    <option value="other-dex">Other DEX</option>
-                  </select>
-                  <button type="button" class="waitlist-dropdown-trigger" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false">
-                    <span class="waitlist-dropdown-label is-placeholder">Select platforms…</span>
-                    <span class="waitlist-dropdown-caret" aria-hidden="true"></span>
-                  </button>
-                  <div class="waitlist-dropdown-panel" data-dropdown-panel hidden role="listbox" aria-multiselectable="true"></div>
-                </div>
-              </div>
-
-              <div class="waitlist-question">
-                <p class="waitlist-question-title">Average monthly trading volume?</p>
-                <div class="waitlist-dropdown" data-dropdown>
-                  <select class="waitlist-dropdown-native" name="volume" required aria-hidden="true" tabindex="-1">
-                    <option value="" disabled selected hidden>Choose one…</option>
-                    <option value="lt-50k">&lt; $50K</option>
-                    <option value="50k-250k">$50K – $250K</option>
-                    <option value="250k-1m">$250K – $1M</option>
-                    <option value="1m-5m">$1M – $5M</option>
-                    <option value="5m-plus">$5M+</option>
-                  </select>
-                  <button type="button" class="waitlist-dropdown-trigger" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false">
-                    <span class="waitlist-dropdown-label is-placeholder">Choose one…</span>
-                    <span class="waitlist-dropdown-caret" aria-hidden="true"></span>
-                  </button>
-                  <div class="waitlist-dropdown-panel" data-dropdown-panel hidden role="listbox"></div>
-                </div>
-              </div>
-
-              <div class="waitlist-question">
-                <p class="waitlist-question-title">How do you currently protect your onchain trading activity? <span class="waitlist-question-hint">Select all that apply</span></p>
-                <div class="waitlist-dropdown" data-dropdown>
-                  <select class="waitlist-dropdown-native" name="protection" multiple required aria-hidden="true" tabindex="-1">
-                    <option value="multi-wallet">Multiple wallets</option>
-                    <option value="timing">Timing obfuscation (odd hours, delayed entries)</option>
-                    <option value="smaller">Smaller position sizes</option>
-                    <option value="private-rpc">Private RPCs / MEV protection</option>
-                    <option value="nothing">Nothing — I just accept the leakage</option>
-                  </select>
-                  <button type="button" class="waitlist-dropdown-trigger" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false">
-                    <span class="waitlist-dropdown-label is-placeholder">Select protections…</span>
-                    <span class="waitlist-dropdown-caret" aria-hidden="true"></span>
-                  </button>
-                  <div class="waitlist-dropdown-panel" data-dropdown-panel hidden role="listbox" aria-multiselectable="true"></div>
-                </div>
-              </div>
-
-              <div class="waitlist-question">
-                <p class="waitlist-question-title">Do you need access to the ShieldTX API?</p>
-                <div class="waitlist-dropdown" data-dropdown>
-                  <select class="waitlist-dropdown-native" name="api_interest" required aria-hidden="true" tabindex="-1">
-                    <option value="" disabled selected hidden>Choose one…</option>
-                    <option value="no">No</option>
-                    <option value="maybe">Maybe in the future</option>
-                    <option value="absolutely">Absolutely need it right away</option>
-                  </select>
-                  <button type="button" class="waitlist-dropdown-trigger" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false">
-                    <span class="waitlist-dropdown-label is-placeholder">Choose one…</span>
-                    <span class="waitlist-dropdown-caret" aria-hidden="true"></span>
-                  </button>
-                  <div class="waitlist-dropdown-panel" data-dropdown-panel hidden role="listbox"></div>
-                </div>
-              </div>
-            </section>
-
-            <section class="waitlist-step waitlist-result" data-step="result">
-              <span class="micro waitlist-step-label" data-result-eyebrow>You're on the list</span>
-              <h2 class="waitlist-title" data-result-title>Thanks — request received.</h2>
-              <p class="waitlist-sub" data-result-sub>We'll reach out when access opens up.</p>
-            </section>
-
-            <p class="waitlist-error" data-form-error role="alert" aria-live="polite" hidden></p>
-
-            <div class="waitlist-nav">
-              <button type="button" class="waitlist-back" data-waitlist-back hidden>Back</button>
-              <button type="button" class="button light waitlist-next" data-waitlist-next>Continue <svg class="cta-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6-6 6m7-12 6 6-6 6"/></svg></button>
-              <button type="submit" class="button light waitlist-submit" data-waitlist-submit hidden>Submit application <svg class="cta-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6-6 6m7-12 6 6-6 6"/></svg></button>
-              <button type="button" class="button light waitlist-done" data-waitlist-done hidden>Done</button>
-            </div>
-          </form>
+        <div class="access-card window">
+          <span class="micro">START TRADING</span>
+          <h2>Create your account in the app.</h2>
+          <p>ShieldTX accounts are created when you connect a wallet. Nothing to request, nothing to wait for.</p>
+          <ol class="access-steps">
+            <li><span>01</span>Open the app at app.shieldtx.xyz</li>
+            <li><span>02</span>Connect the wallet you fund from</li>
+            <li><span>03</span>Deposit, shield and trade perps</li>
+          </ol>
+          <a class="button light" href="https://app.shieldtx.xyz/" target="_blank" rel="noopener">Open the app <svg class="cta-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6-6 6m7-12 6 6-6 6"/></svg></a>
+          <p class="access-note">Need API or institutional access? <a href="/api-access">Apply for API access</a>. Want a walkthrough first? <a href="https://calendar.app.google/ckRN51M3BwzhmydN6" target="_blank" rel="noopener">Book a private demo</a>.</p>
         </div>
       </div>
     </section>
     <!-- @partial footer -->
     <div class="section-divider frame" aria-hidden="true"><span class="rail-cross top-left"></span><span class="rail-cross top-right"></span><span class="rail-cross bottom-left"></span><span class="rail-cross bottom-right"></span></div>
-    <footer class="frame" id="footer" aria-label="Site footer"><div class="footer-main"><div class="footer-brand"><a href="/" aria-label="ShieldTX home"><img src="/assets/v2/shieldtx-logo.svg" alt="ShieldTX" width="136" height="34"></a><p>Enterprise-grade shielding for Hyperliquid.</p><a class="social" href="https://x.com/ShieldTXxyz" target="_blank" rel="noopener" aria-label="ShieldTX on X">𝕏</a></div><nav aria-label="Product"><h3>Product</h3><a href="/#shieldtx">Features</a><a href="/#how-it-works">How it works</a><a href="https://beta.shieldtx.xyz/" target="_blank" rel="noopener">Open app</a></nav><nav aria-label="Resources"><h3>Resources</h3><a href="/#faq">FAQ</a><a href="/#wallet-scan">Wallet scan</a><a href="/trust-model">Trust model</a><a href="/brand-document/">Brand book</a></nav><nav aria-label="Company"><h3>Company</h3><a href="/blog">Blog</a><a href="/request-access">Request access</a><a href="/api-access">API access</a><a href="/contact-us/">Contact</a></nav><nav aria-label="Legal"><h3>Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div><div class="footer-bottom"><span>© 2026 ShieldTX. All rights reserved.</span><a href="https://availproject.org/" target="_blank" rel="noopener" class="footer-avail"><span>Powered by</span><img src="/assets/v2/avail-logo-v2.svg" alt="AVAIL" width="84" height="28"></a></div><p class="risk-disclosure">Shielding protects wallet association, not market or liquidation risk.</p></footer>
+    <footer class="frame" id="footer" aria-label="Site footer"><div class="footer-main"><div class="footer-brand"><a href="/" aria-label="ShieldTX home"><img src="/assets/v2/shieldtx-logo.svg" alt="ShieldTX" width="136" height="34"></a><p>Enterprise-grade shielding for Hyperliquid.</p><a class="social" href="https://x.com/ShieldTXxyz" target="_blank" rel="noopener" aria-label="ShieldTX on X">𝕏</a></div><nav aria-label="Product"><h3>Product</h3><a href="/#shieldtx">Features</a><a href="/#how-it-works">How it works</a><a href="https://app.shieldtx.xyz/" target="_blank" rel="noopener">Open app</a></nav><nav aria-label="Resources"><h3>Resources</h3><a href="/newsletter">Newsletter</a><a href="/#faq">FAQ</a><a href="/#wallet-scan">Wallet scan</a><a href="/trust-model">Trust model</a><a href="/brand-document/">Brand book</a></nav><nav aria-label="Company"><h3>Company</h3><a href="/blog">Blog</a><a href="/api-access">API access</a><a href="/contact-us/">Contact</a></nav><nav aria-label="Legal"><h3>Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div><div class="footer-bottom"><span>© 2026 ShieldTX. All rights reserved.</span><a href="https://availproject.org/" target="_blank" rel="noopener" class="footer-avail"><span>Powered by</span><img src="/assets/v2/avail-logo-v2.svg" alt="AVAIL" width="84" height="28"></a></div><p class="risk-disclosure">Shielding protects wallet association, not market or liquidation risk.</p></footer>
     <!-- /@partial footer -->
   </main>
   <!-- @partial site-end -->
   <button class="scroll-top" type="button" aria-label="Scroll to top" hidden><span aria-hidden="true">↑</span><span class="scroll-top-label">Scroll to top</span></button>
-  <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title"><div class="dialog-top"><span class="micro">START TRADING</span><button class="scan-close" type="button" aria-label="Close">×</button></div><h2 id="account-title">Do you have an invite code<br><span>or ShieldTX Account?</span></h2><div class="account-choices"><a class="button bevel" href="https://beta.shieldtx.xyz/" target="_blank" rel="noopener" data-dialog-close data-account-choice="yes">Yes, open the app <svg class="cta-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6-6 6m7-12 6 6-6 6"/></svg></a><a class="button light" href="/request-access" data-account-choice="no">No, request access</a></div></dialog>
   <script src="/js/site.js?v=6" defer></script>
   <!-- /@partial site-end -->
 
-  <script src="/public-scripts/request-access-form.js"></script>
-  <script>
-    (function () {
-      const form = document.getElementById('waitlist-form');
-      if (form && window.ShieldTX && window.ShieldTX.bindRequestAccessForm) {
-        window.ShieldTX.bindRequestAccessForm(form, { mode: 'page' });
-      }
-    })();
-  </script>
 </body>
 </html>
