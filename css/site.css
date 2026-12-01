@@ -37,13 +37,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 #shieldtx .shieldtx-heading h2 span { color: var(--text-3); } /* product-showcase.css loads after site.css */
 #shieldtx .shieldtx-heading p { color: var(--text-3); }
 
-/* ---------- Account dialog: "Do you have a ShieldTX account?" ---------- */
-.account-dialog > p { margin-bottom: 28px; }
-.account-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.account-choices .button { width: 100%; }
-@media (max-width: 700px) {
-  .account-choices { grid-template-columns: 1fr; }
-}
+/* ---------- Account dialog removed: "Start trading" links straight to the app ---------- */
 
 /* Visually hidden, still read by screen readers and search engines. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
