@@ -28,7 +28,6 @@ TARGETS = [
     "contact/index.html",
     "privacy/index.html",
     "terms/index.html",
-    "request-access/index.html",
     "trust-model/index.html",
 ]
 
