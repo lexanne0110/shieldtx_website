@@ -31,7 +31,7 @@ test('llms.txt: llmstxt.org shape plus a when-to-use section', () => {
 test('index.md: nonempty homepage Markdown with key links', () => {
   const t = read('index.md');
   assert.match(t, /^# ShieldTX/);
-  for (const s of ['https://beta.shieldtx.xyz/', '/request-access', '/llms.txt', 'shieldtx-support@availproject.org']) assert.ok(t.includes(s), s);
+  for (const s of ['https://beta.shieldtx.xyz/', '/api-access', '/llms.txt', 'shieldtx-support@availproject.org']) assert.ok(t.includes(s), s);
 });
 
 test('contact page: at least 500 characters of main content', () => {
