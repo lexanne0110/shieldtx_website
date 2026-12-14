@@ -8,6 +8,12 @@ This is the Markdown version of https://www.shieldtx.xyz/ for AI agents and othe
 - Request API access: https://www.shieldtx.xyz/api-access
 - Agent guide: https://www.shieldtx.xyz/llms.txt
 
+## Integrated with
+
+- BharatLiquid: https://www.bharatliquid.xyz/
+- Stratium: https://stratium.xyz/
+- HyperLink: https://www.hyperlink.xyz/
+
 ## Without ShieldTX: every trade is watched
 
 - **Copy bots:** copy-bots bleed your edge. Copiers can skim up to 100 bps off every trade.
