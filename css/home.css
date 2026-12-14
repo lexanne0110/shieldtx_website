@@ -276,10 +276,9 @@
    dimmed on hover. HyperLink has no wordmark file: its site sets the name as
    live text, so hyperlink.svg is that lockup outlined from their own font (General
    Sans Medium 17px, -0.025em, "Link" at 70%) beside their 18px mark, 10px gap. */
-/* The shared coin (z-index 44, fixed) flies from the hero to the radar straight through
-   this strip. Like .scan-card, paint above it on the page canvas so the coin passes
-   behind and reappears below instead of crossing the label and logos. */
-.integrations-strip { position: relative; z-index: 45; background: var(--canvas); display: flex; flex-direction: column; align-items: stretch; gap: 26px; padding: 56px 28px;
+/* No z-index here on purpose: the shared coin (fixed, z-index 44) travels over this strip
+   on its way from the hero to the radar. */
+.integrations-strip { display: flex; flex-direction: column; align-items: stretch; gap: 26px; padding: 56px 28px;
   /* Left edge = the next section's content edge (#problem: same clamp + its 1px frame border). */
   padding-inline: calc(clamp(24px, 2.7vw, 60px) + 1px); }
 /* Label = the section eyebrow as set on "WITHOUT SHIELDTX" (#problem .exposure-eyebrow):
