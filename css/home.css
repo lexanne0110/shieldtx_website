@@ -273,8 +273,9 @@
 /* ---------- "Integrated with" partner strip (directly under the hero) ----------
    One quiet row: small muted label, then partner logos in a single tone.
    Logos are masked (like .built-by-logo) so they take the link colour: --text-2 at
-   rest, --text-1 on hover. HyperLink publishes only its mark as vector; its name is
-   live text on its own site too, so it is set in type here (like Dragonfly below). */
+   rest, --text-1 on hover. HyperLink has no wordmark file: its site sets the name as
+   live text, so hyperlink.svg is that lockup outlined from their own font (General
+   Sans Medium 17px, -0.025em, "Link" at 70%) beside their 18px mark, 10px gap. */
 /* The shared coin (z-index 44, fixed) flies from the hero to the radar straight through
    this strip. Like .scan-card, paint above it on the page canvas so the coin passes
    behind and reappears below instead of crossing the label and logos. */
@@ -283,19 +284,16 @@
   padding-inline: calc(clamp(24px, 2.7vw, 60px) + 1px); }
 .integrations-strip .integrations-label { margin: 0; color: var(--text-3); white-space: nowrap; }
 .integrations-logos { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 24px 56px; }
-.integration-link { display: flex; align-items: center; gap: 8px; color: var(--text-2); text-decoration: none; transition: color .2s; }
+.integration-link { display: flex; align-items: center; color: var(--text-2); text-decoration: none; transition: color .2s; }
 .integration-link:hover, .integration-link:focus-visible { color: var(--text-1); }
 .integration-logo { display: block; flex: none; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 .integration-bharat { height: 26px; aspect-ratio: 293 / 51; -webkit-mask-image: url(/assets/v2/integrations/bharat-liquid.svg); mask-image: url(/assets/v2/integrations/bharat-liquid.svg); }
 .integration-stratium { height: 20px; aspect-ratio: 98 / 18; -webkit-mask-image: url(/assets/v2/integrations/stratium.svg); mask-image: url(/assets/v2/integrations/stratium.svg); }
-.integration-hyperlink-mark { height: 20px; aspect-ratio: 1; -webkit-mask-image: url(/assets/v2/integrations/hyperlink-mark.svg); mask-image: url(/assets/v2/integrations/hyperlink-mark.svg); }
-.integration-name { font: 500 19px/1 var(--sans); letter-spacing: -.02em; white-space: nowrap; }
-.integration-name span { opacity: .7; }
+.integration-hyperlink { height: 23px; aspect-ratio: 104.64 / 21; -webkit-mask-image: url(/assets/v2/integrations/hyperlink.svg); mask-image: url(/assets/v2/integrations/hyperlink.svg); }
 @media (max-width: 700px) {
   .integrations-strip { flex-direction: column; align-items: flex-start; gap: 22px; padding: 30px 19px; }
   .integrations-logos { gap: 22px 32px; }
   .integration-bharat { height: 21px; }
-  .integration-stratium, .integration-hyperlink-mark { height: 16px; }
-  .integration-name { font-size: 16px; }
-  .integration-link { gap: 7px; }
+  .integration-stratium { height: 16px; }
+  .integration-hyperlink { height: 19px; }
 }
