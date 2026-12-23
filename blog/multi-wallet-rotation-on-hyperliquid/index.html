@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Wallet Rotation on Hyperliquid · ShieldTX</title>
+  <meta name="description" content="Explore multi-wallet rotation on Hyperliquid, compare strategy-based and position-based wallets, and learn how ShieldTX automates wallet rotation." />
+  <link rel="canonical" href="https://www.shieldtx.xyz/blog/multi-wallet-rotation-on-hyperliquid" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+  <link rel="apple-touch-icon" href="/assets/favicon-192.png?v=3" />
+
+  <meta property="og:title" content="Multi-Wallet Rotation on Hyperliquid · ShieldTX" />
+  <meta property="og:description" content="Explore multi-wallet rotation on Hyperliquid, compare strategy-based and position-based wallets, and learn how ShieldTX automates wallet rotation." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://shieldtx.xyz/blog/multi-wallet-rotation-on-hyperliquid" />
+  <meta property="og:image" content="https://shieldtx.xyz/assets/og-image-v2.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Multi-Wallet Rotation on Hyperliquid · ShieldTX" />
+  <meta name="twitter:description" content="Explore multi-wallet rotation on Hyperliquid, compare strategy-based and position-based wallets, and learn how ShieldTX automates wallet rotation." />
+
+  <meta name="theme-color" content="#040405" />
+  <link rel="preload" href="/assets/v2/fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="/css/theme.css?v=1" />
+  <link rel="stylesheet" href="/css/site.css?v=18" />
+  <link rel="stylesheet" href="/blog/styles.css?v=4" />
+
+  <!-- @partial head-global -->
+  <!-- PostHog analytics -->
+  <script>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ji Yi init fn mn Hr pn bn cn capture calculateEventProperties Sn register register_once register_for_session unregister unregister_for_session In getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Mn identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty Cn xn createPersonProfile setInternalOrTestUser Tn hn Pn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing debug Ur wt getPageViewId captureTraceFeedback captureTraceMetric an".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('phc_vj7vAdMiHrkqstyP22Au7yf634eSv9WSgF63WXXPTcPD', {
+          api_host: 'https://us.i.posthog.com',
+          defaults: '2026-05-30',
+          person_profiles: 'identified_only',
+      })
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-09KX5RM6XD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  
+    gtag('config', 'G-09KX5RM6XD');
+  </script>
+  <!-- /@partial head-global -->
+</head>
+<body class="page-blog blog-body">
+  <!-- @partial nav -->
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page-rails" aria-hidden="true"></div>
+  <header class="site-header"><div class="nav-frame frame">
+  <span class="rail-cross top-left" aria-hidden="true"></span><span class="rail-cross top-right" aria-hidden="true"></span><span class="rail-cross bottom-left" aria-hidden="true"></span><span class="rail-cross bottom-right" aria-hidden="true"></span>
+  <a class="brand" href="/" aria-label="ShieldTX home"><img src="/assets/v2/shieldtx-logo.svg" alt="ShieldTX" width="136" height="34"></a>
+  <nav id="navigation" aria-label="Main navigation"><a href="/#problem">About</a><a href="/#how-it-works">How it works</a><a href="/#wallet-scan">Wallet scan</a><a href="/blog">Blog</a></nav>
+  <a class="button light small nav-cta" href="https://app.shieldtx.xyz/" target="_blank" rel="noopener">Start trading</a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+  </div></header>
+  <!-- /@partial nav -->
+
+  <main id="main">
+    <article class="section frame blog-post">
+      <div class="blog-post-wrap">
+        <a href="/blog" class="blog-post-back">← Back to all posts</a>
+        <div class="eyebrow">TRADING PRIVACY</div>
+        <h1>Multi-Wallet Rotation on Hyperliquid, One Wallet per Strategy or per Position?</h1>
+        <p class="blog-post-meta">
+          <span>23 December 2026</span>
+          <span>3 min read</span>
+        </p>
+
+        <figure class="blog-post-hero">
+          <img src="/blog/multi-wallet-rotation-on-hyperliquid/hero-dark.webp" alt="When to Rotate Wallets, two trading wallets connected by rotation arrows" width="2048" height="1152" />
+        </figure>
+
+        <p class="intro"><strong>Use one wallet per strategy to track performance. Use a fresh wallet per position to stop others following your trades.</strong></p>
+        <p>On Hyperliquid, the same address that lets you review a strategy's entire history lets others do the same. Multi-wallet rotation gives you a choice about how much of that history stays together publicly.</p>
+
+        <section>
+        <h2 id="one-wallet-per-strategy-or-per-position">One wallet per strategy or per position?<a href="#one-wallet-per-strategy-or-per-position" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <div class="blog-table-wrap">
+          <table class="blog-table" aria-label="Wallet rotation trade-offs">
+            <thead><tr><th scope="col">What matters</th><th scope="col">One wallet per strategy</th><th scope="col">One wallet per position</th></tr></thead>
+            <tbody>
+              <tr><td>Reporting performance</td><td>Reviewed on-chain</td><td>Review off-chain</td></tr>
+              <tr><td>Public visibility</td><td>Every new postition is tied to one strategy</td><td>Positions are separate from strategy.</td></tr>
+              <tr><td>Collateral management</td><td>Reuse available funds in the same account.</td><td>Each new wallet needs funding and a way to return proceeds.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section>
+        <h2 id="when-are-hyperliquid-sub-accounts-enough">When are Hyperliquid sub-accounts enough?<a href="#when-are-hyperliquid-sub-accounts-enough" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>If you want separate records for each strategy, <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/trading/sub-accounts">Hyperliquid sub-accounts</a> let you organise them under one main account. Anyone who knows the main address can also retrieve its sub-accounts through <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint">Hyperliquid's public API</a>.</p>
+        <p>If only some strategies depend on keeping successive entries separate, you can rotate wallets for those positions and keep dedicated accounts for the rest.</p>
+        </section>
+
+        <section>
+        <h2 id="why-funding-matters-when-you-rotate-wallets">Why funding matters when you rotate wallets<a href="#why-funding-matters-when-you-rotate-wallets" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>Funding every new wallet directly from the same treasury address gives observers a list of accounts to watch. Sending proceeds back to that address can reveal the same connection when you close.</p>
+        <p>Managing <a href="https://www.shieldtx.xyz/blog/wallet-rotation-vs-shielded-execution">wallet rotation manually</a> means tracking which wallet holds each position, who can sign for it and where available collateral sits. That work repeats every time you open a new position.</p>
+        </section>
+
+        <section>
+        <h2 id="how-shieldtx-automates-multi-wallet-rotation">How ShieldTX automates multi-wallet rotation<a href="#how-shieldtx-automates-multi-wallet-rotation" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>With <a href="https://www.shieldtx.xyz/">ShieldTX</a>, you manage multiple trading wallets from one non-custodial account.</p>
+        <ol>
+          <li><strong>Fund one shielded balance.</strong> You can use it across positions without directly funding each trading wallet yourself.</li>
+          <li><strong>Open a position.</strong> ShieldTX automatically creates a fresh Hyperliquid wallet for it.</li>
+          <li><strong>Close with shielding.</strong> Proceeds return to the same shielded balance for reuse or withdrawal.</li>
+        </ol>
+        <p>Activity on each trading address remains public, but isolated. ShieldTX protects the link to your funding wallet and limits how much of your strategy an observer can follow from a single address.</p>
+        <p>See the <a href="https://www.shieldtx.xyz/trust-model">ShieldTX trust model</a> for details on control of funds or read Avail's <a href="https://blog.availproject.org/inside-shieldtx-the-architecture-enabling-shielded-trading-onchain/">Inside ShieldTX</a> for the technical walkthrough.</p>
+        <p>Check what your current address reveals with the <a href="https://scanner.shieldtx.xyz/">ShieldTX Wallet Scanner</a>.</p>
+        <p><a class="cta" href="https://app.shieldtx.xyz/" target="_blank" rel="noopener">Try ShieldTX</a></p>
+        </section>
+
+        <section>
+          <div class="faq" id="faq">
+            <h2>Frequently asked questions<a href="#faq" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+            <div class="faq-item">
+              <h3>How often should I rotate wallets on Hyperliquid?</h3>
+              <p>Consider how many positions you're comfortable grouping together. Weekly rotation still puts every position opened that week under one address. Rotating whenever you open a new position keeps each one separate.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Does each partial fill need a new wallet?</h3>
+              <p>Several fills can build one position. With per-position rotation, those fills can remain visible together on the active wallet.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Can a copy bot still follow a fresh wallet?</h3>
+              <p>A bot that finds the active wallet can follow its public activity. Rotation limits what the bot can learn by continuing to watch that address after you close. Read more about <a href="https://www.shieldtx.xyz/blog/copy-bot-protection-on-hyperliquid">copy bot protection on Hyperliquid</a>.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+    <!-- @partial footer -->
+    <div class="section-divider frame" aria-hidden="true"><span class="rail-cross top-left"></span><span class="rail-cross top-right"></span><span class="rail-cross bottom-left"></span><span class="rail-cross bottom-right"></span></div>
+    <footer class="frame" id="footer" aria-label="Site footer"><div class="footer-main"><div class="footer-brand"><a href="/" aria-label="ShieldTX home"><img src="/assets/v2/shieldtx-logo.svg" alt="ShieldTX" width="136" height="34"></a><p>Enterprise-grade shielding for Hyperliquid.</p><a class="social" href="https://x.com/ShieldTXxyz" target="_blank" rel="noopener" aria-label="ShieldTX on X">𝕏</a></div><nav aria-label="Product"><h3>Product</h3><a href="/#shieldtx">Features</a><a href="/#how-it-works">How it works</a><a href="https://app.shieldtx.xyz/" target="_blank" rel="noopener">Open app</a></nav><nav aria-label="Resources"><h3>Resources</h3><a href="/newsletter">Newsletter</a><a href="/#faq">FAQ</a><a href="/#wallet-scan">Wallet scan</a><a href="/trust-model">Trust model</a><a href="/brand-document/">Brand book</a></nav><nav aria-label="Company"><h3>Company</h3><a href="/blog">Blog</a><a href="/api-access">API access</a><a href="/contact-us/">Contact</a></nav><nav aria-label="Legal"><h3>Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div><div class="footer-bottom"><span>© 2026 ShieldTX. All rights reserved.</span><a href="https://availproject.org/" target="_blank" rel="noopener" class="footer-avail"><span>Powered by</span><img src="/assets/v2/avail-logo-v2.svg" alt="AVAIL" width="84" height="28"></a></div><p class="risk-disclosure">Shielding protects wallet association, not market or liquidation risk.</p></footer>
+    <!-- /@partial footer -->
+  </main>
+  <!-- @partial site-end -->
+  <button class="scroll-top" type="button" aria-label="Scroll to top" hidden><span aria-hidden="true">↑</span><span class="scroll-top-label">Scroll to top</span></button>
+  <script src="/js/site.js?v=6" defer></script>
+  <!-- /@partial site-end -->
+
+  <script>
+    (function () {
+      // Copy-link anchor behavior
+      document.querySelectorAll('.anchor-link').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const url = window.location.origin + window.location.pathname + link.getAttribute('href');
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(url).then(function () {
+            link.classList.add('copied');
+            setTimeout(function () { link.classList.remove('copied'); }, 2000);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
