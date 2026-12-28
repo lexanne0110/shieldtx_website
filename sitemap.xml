@@ -46,6 +46,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.shieldtx.xyz/blog/hyperliquid-sub-account-privacy</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.shieldtx.xyz/blog/multi-wallet-rotation-on-hyperliquid</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
