@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Managing Multiple Hyperliquid Wallets Privately · ShieldTX</title>
+  <meta name="description" content="Learn why funding and rebalancing multiple Hyperliquid wallets adds operational work, and how ShieldTX removes the need for separate CEX withdrawals." />
+  <link rel="canonical" href="https://www.shieldtx.xyz/blog/managing-multiple-hyperliquid-wallets" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3" />
+  <link rel="apple-touch-icon" href="/assets/favicon-192.png?v=3" />
+
+  <meta property="og:title" content="Managing Multiple Hyperliquid Wallets Privately · ShieldTX" />
+  <meta property="og:description" content="Learn why funding and rebalancing multiple Hyperliquid wallets adds operational work, and how ShieldTX removes the need for separate CEX withdrawals." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://shieldtx.xyz/blog/managing-multiple-hyperliquid-wallets" />
+  <meta property="og:image" content="https://shieldtx.xyz/assets/og-image-v2.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Managing Multiple Hyperliquid Wallets Privately · ShieldTX" />
+  <meta name="twitter:description" content="Learn why funding and rebalancing multiple Hyperliquid wallets adds operational work, and how ShieldTX removes the need for separate CEX withdrawals." />
+
+  <meta name="theme-color" content="#040405" />
+  <link rel="preload" href="/assets/v2/fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="/css/theme.css?v=1" />
+  <link rel="stylesheet" href="/css/site.css?v=18" />
+  <link rel="stylesheet" href="/blog/styles.css?v=4" />
+
+  <!-- @partial head-global -->
+  <!-- PostHog analytics -->
+  <script>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Ji Yi init fn mn Hr pn bn cn capture calculateEventProperties Sn register register_once register_for_session unregister unregister_for_session In getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Mn identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty Cn xn createPersonProfile setInternalOrTestUser Tn hn Pn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing debug Ur wt getPageViewId captureTraceFeedback captureTraceMetric an".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('phc_vj7vAdMiHrkqstyP22Au7yf634eSv9WSgF63WXXPTcPD', {
+          api_host: 'https://us.i.posthog.com',
+          defaults: '2026-05-30',
+          person_profiles: 'identified_only',
+      })
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-09KX5RM6XD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-09KX5RM6XD');
+  </script>
+  <!-- /@partial head-global -->
+</head>
+<body class="page-blog blog-body">
+  <!-- @partial nav -->
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page-rails" aria-hidden="true"></div>
+  <header class="site-header"><div class="nav-frame frame">
+  <span class="rail-cross top-left" aria-hidden="true"></span><span class="rail-cross top-right" aria-hidden="true"></span><span class="rail-cross bottom-left" aria-hidden="true"></span><span class="rail-cross bottom-right" aria-hidden="true"></span>
+  <a class="brand" href="/" aria-label="ShieldTX home"><img src="/assets/v2/shieldtx-logo.svg" alt="ShieldTX" width="136" height="34"></a>
+  <nav id="navigation" aria-label="Main navigation"><a href="/#problem">About</a><a href="/#how-it-works">How it works</a><a href="/#wallet-scan">Wallet scan</a><a href="/blog">Blog</a></nav>
+  <a class="button light small nav-cta" href="https://app.shieldtx.xyz/" target="_blank" rel="noopener">Start trading</a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+  </div></header>
+  <!-- /@partial nav -->
+
+  <main id="main">
+    <article class="section frame blog-post">
+      <div class="blog-post-wrap">
+        <a href="/blog" class="blog-post-back">← Back to all posts</a>
+        <div class="eyebrow">TRADING PRIVACY</div>
+        <h1>Managing Multiple Hyperliquid Wallets: Funding, Withdrawals and Unlinkability</h1>
+        <p class="blog-post-meta">
+          <span>30 December 2026</span>
+          <span>4 min read</span>
+        </p>
+
+        <figure class="blog-post-hero">
+          <img src="/blog/managing-multiple-hyperliquid-wallets/hero-dark.webp" alt="Which Wallet Holds the Margin? One wallet highlighted among ten." width="2048" height="1152" />
+        </figure>
+
+        <p class="intro"><strong>A fresh Hyperliquid wallet does not stay separate if its funding or withdrawal path reconnects it to your other accounts.</strong> The wallet holding the margin matters, but so do the source of that collateral, its destination after closing and the trail left on-chain.</p>
+        <p>Manual wallet rotation means arranging both ends of every transfer. Routing each address through a CEX adds another set of withdrawals, confirmations and records to manage, without removing the need to fund and rebalance each trading wallet.</p>
+
+        <section>
+        <h2 id="where-does-wallet-rotation-leave-an-on-chain-trail">Where does wallet rotation leave an on-chain trail?<a href="#where-does-wallet-rotation-leave-an-on-chain-trail" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <div class="blog-table-wrap">
+          <table class="blog-table" aria-label="On-chain trails created by manual wallet rotation">
+            <thead><tr><th scope="col">Step</th><th scope="col">What can link the wallets</th></tr></thead>
+            <tbody>
+              <tr><td>Funding from your main wallet</td><td>The transfer creates a direct public connection to the new address.</td></tr>
+              <tr><td>Topping up between trading wallets</td><td>The source and destination become part of the same visible funding path.</td></tr>
+              <tr><td>Withdrawing to a shared address</td><td>Otherwise separate wallets can be connected through a common destination.</td></tr>
+              <tr><td>Reusing a wallet across strategies</td><td>Public positions and fills accumulate under one address.</td></tr>
+              <tr><td>Repeating size and timing</td><td>Behavioural patterns can support attribution even without a direct transfer.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section>
+        <h2 id="do-hyperliquid-sub-accounts-separate-public-trading-activity">Do Hyperliquid sub-accounts separate public trading activity?<a href="#do-hyperliquid-sub-accounts-separate-public-trading-activity" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 105.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>Hyperliquid sub-accounts are useful for organising positions, collateral and strategies, but they do not create independent public trading identities. They are linked onchain to the master address, allowing observers to combine activity across sub-accounts, reverse engineer strategies and potentially trade against them. ShieldTX uses fresh Hyperliquid accounts instead: activity remains public at each account, but it is not grouped under a single master address.</p>
+        </section>
+
+        <section>
+        <h2 id="is-cex-routing-necessary-when-using-shieldtx">Is CEX routing necessary when using ShieldTX?<a href="#is-cex-routing-necessary-when-using-shieldtx" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p><strong>ShieldTX does not require a separate CEX withdrawal for each new trading wallet.</strong> You fund one ShieldTX balance and open positions through fresh Hyperliquid accounts, without manually arranging an exchange withdrawal for every address.</p>
+        </section>
+
+        <section>
+        <h2 id="what-to-keep-in-mind-when-managing-multiple-wallets">What to keep in mind when managing multiple wallets<a href="#what-to-keep-in-mind-when-managing-multiple-wallets" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p>Managing several wallets privately means considering the full funding and withdrawal path, not just whether each address is new. These points apply before opening a position and again before withdrawing.</p>
+        <ul>
+          <li><strong>Funding source.</strong> Identify the wallet or CEX account funding the address and what that source reveals. Review any direct transfer from a known main wallet.</li>
+          <li><strong>CEX routing.</strong> Separate exchange withdrawals add fees, processing dependencies and reconciliation work. ShieldTX does not require this routing for each new trading wallet.</li>
+          <li><strong>Withdrawal destination.</strong> Decide where proceeds will go before closing. Sending funds back to your main wallet creates a direct public link.</li>
+          <li><strong>Address reuse.</strong> Use separate addresses for strategies you want to isolate and avoid consolidating them without reviewing the resulting trail.</li>
+          <li><strong>Public trading activity.</strong> Assume positions, orders and fills at each wallet can be monitored. Fresh addresses do not hide market behaviour.</li>
+          <li><strong>Reconciliation and permissions.</strong> Record transaction hashes, confirmations and signing authority in private desk records so operational checks do not require improvised wallet-to-wallet transfers.</li>
+        </ul>
+        </section>
+
+        <section>
+        <h2 id="how-shieldtx-simplifies-multi-wallet-rotation">How ShieldTX simplifies multi-wallet rotation<a href="#how-shieldtx-simplifies-multi-wallet-rotation" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+        <p><a href="https://www.shieldtx.xyz/">ShieldTX</a> is a confidential, multi-wallet execution layer for Hyperliquid. Traders use it for strategy isolation, confidential execution, multi-wallet management and front-running protection.</p>
+        <p>Instead of creating and funding every address yourself, you manage fresh trading wallets from one non-custodial account:</p>
+        <ol>
+          <li><strong>Fund one shielded balance.</strong> You can use it across new positions without arranging a separate transfer for each wallet.</li>
+          <li><strong>Open a position.</strong> ShieldTX automatically creates a fresh Hyperliquid wallet for it.</li>
+          <li><strong>Close with shielding.</strong> Proceeds return to the same balance for reuse or withdrawal.</li>
+        </ol>
+        <p>This reduces the need to arrange separate funding and withdrawal transfers for each position. Each trading wallet's orders, positions and fills remain public. ShieldTX reduces the direct public association between your funding wallet and execution wallets rather than hiding market activity. The <a href="https://www.shieldtx.xyz/trust-model">ShieldTX trust model</a> explains how funds move.</p>
+        <p>See what others can see with the <a href="https://scanner.shieldtx.xyz/">ShieldTX copy-bot scanner</a>.</p>
+        <p><a class="cta" href="https://app.shieldtx.xyz/" target="_blank" rel="noopener">Try ShieldTX</a></p>
+        </section>
+
+        <section>
+          <div class="faq" id="faq">
+            <h2>Frequently asked questions<a href="#faq" class="anchor-link" aria-label="Link to this section"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg></a></h2>
+            <div class="faq-item">
+              <h3>Does ShieldTX require a separate CEX withdrawal for each trading wallet?</h3>
+              <p>ShieldTX funds fresh Hyperliquid accounts from a single ShieldTX balance, so separate CEX withdrawals are not part of the workflow. This reduces manual transfers and reconciliation, while trading activity remains public at each Hyperliquid account.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Does withdrawing to my main wallet reconnect a trading address?</h3>
+              <p>Withdrawing to your main wallet creates a direct on-chain link to the trading address, even if its funding arrived through a different route. Choose the destination with that association in mind.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Does ShieldTX hide my Hyperliquid positions?</h3>
+              <p>Positions and fills on fresh trading wallets remain public. ShieldTX separates funding from trading and automates fresh wallets, reducing public association with your main wallet rather than making positions invisible.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+    <!-- @partial footer -->
+    <div class="section-divider frame" aria-hidden="true"><span class="rail-cross top-left"></span><span class="rail-cross top-right"></span><span class="rail-cross bottom-left"></span><span class="rail-cross bottom-right"></span></div>
+    <footer class="frame" id="footer" aria-label="Site footer"><div class="footer-main"><div class="footer-brand"><a href="/" aria-label="ShieldTX home"><img src="/assets/v2/shieldtx-logo.svg" alt="ShieldTX" width="136" height="34"></a><p>Enterprise-grade shielding for Hyperliquid.</p><a class="social" href="https://x.com/ShieldTXxyz" target="_blank" rel="noopener" aria-label="ShieldTX on X">𝕏</a></div><nav aria-label="Product"><h3>Product</h3><a href="/#shieldtx">Features</a><a href="/#how-it-works">How it works</a><a href="https://app.shieldtx.xyz/" target="_blank" rel="noopener">Open app</a></nav><nav aria-label="Resources"><h3>Resources</h3><a href="/newsletter">Newsletter</a><a href="/#faq">FAQ</a><a href="/#wallet-scan">Wallet scan</a><a href="/trust-model">Trust model</a><a href="/brand-document/">Brand book</a></nav><nav aria-label="Company"><h3>Company</h3><a href="/blog">Blog</a><a href="/api-access">API access</a><a href="/contact-us/">Contact</a></nav><nav aria-label="Legal"><h3>Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div><div class="footer-bottom"><span>© 2026 ShieldTX. All rights reserved.</span><a href="https://availproject.org/" target="_blank" rel="noopener" class="footer-avail"><span>Powered by</span><img src="/assets/v2/avail-logo-v2.svg" alt="AVAIL" width="84" height="28"></a></div><p class="risk-disclosure">Shielding protects wallet association, not market or liquidation risk.</p></footer>
+    <!-- /@partial footer -->
+  </main>
+  <!-- @partial site-end -->
+  <button class="scroll-top" type="button" aria-label="Scroll to top" hidden><span aria-hidden="true">↑</span><span class="scroll-top-label">Scroll to top</span></button>
+  <script src="/js/site.js?v=6" defer></script>
+  <!-- /@partial site-end -->
+
+  <script>
+    (function () {
+      // Copy-link anchor behavior
+      document.querySelectorAll('.anchor-link').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const url = window.location.origin + window.location.pathname + link.getAttribute('href');
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(url).then(function () {
+            link.classList.add('copied');
+            setTimeout(function () { link.classList.remove('copied'); }, 2000);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
